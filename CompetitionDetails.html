@@ -6,24 +6,34 @@
 <title>تفاصيل التقديم</title>
 
 <style>
+    /* RESET & BASE */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
     body {
         background-color: #D2B48C; /* Light brown */
         font-family: Arial, sans-serif;
-        margin: 20px;
+        margin: 10px;
         direction: rtl;
     }
 
     .page {
         border: 5px solid #4E342E; /* Dark brown */
-        padding: 30px;
+        padding: 20px;
         min-height: 90vh;
         background-color: #E6D3B3;
+        max-width: 1200px;
+        margin: 0 auto;
     }
 
     h1 {
         text-align: center;
         color: #4E342E;
-        margin-bottom: 40px;
+        margin-bottom: 30px;
+        font-size: 1.8rem;
     }
 
     .content {
@@ -31,11 +41,12 @@
         flex-direction: row-reverse;
         gap: 30px;
         align-items: flex-start;
-        margin-bottom: 40px;
+        margin-bottom: 30px;
     }
 
     .photo-area {
         flex: 1;
+        min-width: 0; /* Prevents overflow */
         height: 250px;
         border: 3px dashed #4E342E;
         display: flex;
@@ -44,23 +55,37 @@
         color: #4E342E;
         font-weight: bold;
         text-align: center;
-        
+        overflow: hidden;
     }
-.photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+
+    .photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
     .text-area {
         flex: 2;
         color: #333;
         line-height: 1.8;
         text-align: right;
+        min-width: 0; /* Prevents overflow */
+        word-wrap: break-word;
     }
 
     .text-area h2 {
         color: #4E342E;
         text-align: right;
+        font-size: 1.3rem;
+    }
+
+    .text-area p {
+        font-size: 1rem;
+    }
+
+    .text-area a {
+        word-break: break-all; /* Breaks long URLs */
+        color: #4E342E;
     }
 
     .writing-section {
@@ -70,6 +95,7 @@
 
     .writing-section h2 {
         color: #4E342E;
+        font-size: 1.1rem;
     }
 
     textarea {
@@ -82,6 +108,91 @@
         box-sizing: border-box;
         direction: rtl;
         text-align: right;
+        background-color: #f9f4e8;
+        color: #333;
+    }
+
+    /* ======================================== */
+    /* 📱 MOBILE RESPONSIVE DESIGN (MEDIA QUERIES) */
+    /* ======================================== */
+
+    /* Tablets and smaller laptops */
+    @media screen and (max-width: 1024px) {
+        .page {
+            padding: 15px;
+        }
+    }
+
+    /* Mobile phones */
+    @media screen and (max-width: 768px) {
+        body {
+            margin: 5px;
+        }
+
+        .page {
+            padding: 15px;
+            border-width: 3px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        /* Stack content vertically on mobile */
+        .content {
+            flex-direction: column-reverse; /* Image on top, text below */
+            gap: 20px;
+        }
+
+        .photo-area {
+            height: 200px;
+            width: 100%;
+        }
+
+        .text-area h2 {
+            font-size: 1.1rem;
+        }
+
+        .text-area p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .writing-section h2 {
+            font-size: 1rem;
+        }
+
+        textarea {
+            height: 60px;
+            font-size: 14px;
+        }
+    }
+
+    /* Very small phones */
+    @media screen and (max-width: 480px) {
+        .page {
+            padding: 10px;
+            border-width: 2px;
+        }
+
+        h1 {
+            font-size: 1.1rem;
+        }
+
+        .photo-area {
+            height: 150px;
+        }
+
+        .text-area p {
+            font-size: 0.85rem;
+        }
+
+        textarea {
+            height: 70px;
+            font-size: 13px;
+            padding: 8px;
+        }
     }
 </style>
 </head>
@@ -95,21 +206,22 @@
     <div class="content">
 
         <div class="photo-area">
-               <img src="Book.jpg" alt="صورة" class="photo">
+            <img src="Book.jpg" alt="صورة" class="photo">
         </div>
 
         <div class="text-area">
             <h2>التفاصيل</h2>
             <p>
-            
-اكتب أي نوع من الكتب التي ترغب بها، بما في ذلك: القصص القصيرة، والمذكرات، والبحوث، وغيرها الكثير... قدّمها إلى مكتبة المركز الإسماعيلي أو سلم النسخة الرقمية على هذا الرابط: 
-<br> https://docs.google.com/forms/d/e/1FAIpQLScowyKHogXcXtPCS-5A4rRBq1P0_6Pag6jCerA5zr7f8jftKA/viewform?usp=publish-editor<br>
-
-الثيم لهذا المعرض هو التنمية الشخصية والمجتمعية، المواضيع المسمح تغطيتها في الكتب تتضمن:<b>التكنولوجيا للتنمية، العلوم البيئية، العلوم النفسية،و الابداعات الأدبية.</b> 
- لذا تأكد من أن كتابك يحمل مغزى يدعم هذا الموضوع.
-
-يرجى تجنب الكتابة عن المواضيع السياسية أو الدينية أو أي مواضيع حساسة. تهدف هذه المسابقة إلى تبادل الأفكار والنمو كمجتمع.
-
+                اكتب أي نوع من الكتب التي ترغب بها، بما في ذلك: القصص القصيرة، والمذكرات، والبحوث، وغيرها الكثير... قدّمها إلى مكتبة المركز الإسماعيلي أو سلم النسخة الرقمية على هذا الرابط: 
+                <br>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScowyKHogXcXtPCS-5A4rRBq1P0_6Pag6jCerA5zr7f8jftKA/viewform?usp=publish-editor" target="_blank">
+                    https://docs.google.com/forms/d/e/1FAIpQLScowyKHogXcXtPCS-5A4rRBq1P0_6Pag6jCerA5zr7f8jftKA/viewform?usp=publish-editor
+                </a>
+                <br><br>
+                الثيم لهذا المعرض هو التنمية الشخصية والمجتمعية، المواضيع المسمح بتغطيتها في الكتب تتضمن: <b>التكنولوجيا للتنمية، العلوم البيئية، العلوم النفسية، والإبداعات الأدبية.</b> 
+                لذا تأكد من أن كتابك يحمل مغزى يدعم هذا الموضوع.
+                <br><br>
+                يرجى تجنب الكتابة عن المواضيع السياسية أو الدينية أو أي مواضيع حساسة. تهدف هذه المسابقة إلى تبادل الأفكار والنمو كمجتمع.
             </p>
         </div>
 
@@ -117,10 +229,11 @@
 
     <div class="writing-section">
         <h2>في حال وجود أي استفسار، يرجى الاتصال بنا على هذا الايميل</h2>
-        <textarea placeholder="">deemamekdad1892010@gmail.com</textarea>
+        <textarea readonly>deemamekdad1892010@gmail.com</textarea>
     </div>
 
 </div>
 
 </body>
+</html>
 </html>
